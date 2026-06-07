@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اوجینه - پایگاه دانش کنکور ۱۴۰۵</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --gold: #D4A843;
+    --gold-light: #F0C96A;
+    --deep: #0D1117;
+    --surface: #161B22;
+    --card: #1C2230;
+    --border: #2D3748;
+    --text: #E2E8F0;
+    --muted: #8892A4;
+    --accent: #3B82F6;
+    --green: #10B981;
+    --red: #EF4444;
+    --purple: #8B5CF6;
+    --teal: #14B8A6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--deep);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #0D1117 0%, #1a2040 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+  }
+
+  .logo {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .header-title { font-size: 20px; font-weight: 800; color: var(--gold); }
+  .header-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .badge {
+    margin-right: auto;
+    background: rgba(212,168,67,0.15);
+    border: 1px solid rgba(212,168,67,0.3);
+    color: var(--gold);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* Main */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* Quick access cards */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  @media(min-width: 600px) {
+    .quick-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .quick-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .quick-card:hover, .quick-card.active {
+    border-color: var(--gold);
+    background: rgba(212,168,67,0.08);
+    transform: translateY(-2px);
+  }
+
+  .quick-card .emoji { font-size: 22px; margin-bottom: 6px; }
+  .quick-card .label { font-size: 13px; font-weight: 600; color: var(--text); }
+  .quick-card .sublabel { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  /* Chat area */
+  .chat-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .chat-header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .chat-header .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .messages {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 300px;
+    max-height: 460px;
+    overflow-y: auto;
+  }
+
+  .messages::-webkit-scrollbar { width: 4px; }
+  .messages::-webkit-scrollbar-track { background: transparent; }
+  .messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .msg {
+    display: flex;
+    gap: 10px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg.user { flex-direction: row-reverse; }
+
+  .msg-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+
+  .msg.bot .msg-avatar { background: linear-gradient(135deg, var(--gold), var(--gold-light)); }
+  .msg.user .msg-avatar { background: var(--accent); color: white; font-size: 12px; font-weight: 700; }
+
+  .msg-bubble {
+    max-width: 82%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  .msg.bot .msg-bubble {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top-right-radius: 4px;
+  }
+
+  .msg.user .msg-bubble {
+    background: var(--accent);
+    color: white;
+    border-top-left-radius: 4px;
+  }
+
+  .msg-bubble table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  .msg-bubble th {
+    background: rgba(212,168,67,0.15);
+    color: var(--gold);
+    padding: 6px 8px;
+    text-align: right;
+    border: 1px solid rgba(212,168,67,0.2);
+  }
+
+  .msg-bubble td {
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .msg-bubble tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
+
+  .typing {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 4px 0;
+  }
+
+  .typing span {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: bounce 1.2s infinite;
+  }
+
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30% { transform: translateY(-5px); opacity: 1; }
+  }
+
+  /* Input */
+  .input-area {
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    background: var(--card);
+  }
+
+  .input-wrap { flex: 1; position: relative; }
+
+  textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 13px;
+    padding: 10px 14px;
+    resize: none;
+    outline: none;
+    min-height: 44px;
+    max-height: 120px;
+    line-height: 1.6;
+    transition: border-color 0.2s;
+  }
+
+  textarea:focus { border-color: var(--gold); }
+  textarea::placeholder { color: var(--muted); }
+
+  .send-btn {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center; justify-content: center;
+    font-size: 18px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .send-btn:hover { transform: scale(1.05); }
+  .send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* Suggestion chips */
+  .suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.2s;
+    font-family: 'Vazirmatn', sans-serif;
+  }
+
+  .chip:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(212,168,67,0.08);
+  }
+
+  /* Info cards */
+  .info-section {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media(min-width: 600px) {
+    .info-section { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .info-card h4 {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .stat { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+  .stat-label { font-size: 12px; color: var(--text); }
+  .stat-val { font-size: 12px; font-weight: 700; }
+  .stat-val.gold { color: var(--gold); }
+  .stat-val.green { color: var(--green); }
+  .stat-val.blue { color: var(--accent); }
+  .stat-val.purple { color: var(--purple); }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">🎯</div>
+    <div>
+      <div class="header-title">اوجینه</div>
+      <div class="header-sub">پایگاه دانش کنکور ۱۴۰۵</div>
+    </div>
+    <div class="badge">✨ هوش مصنوعی</div>
+    <span id="storageStatus" style="font-size:11px;color:var(--muted)">...</span>
+    <button onclick="clearHistory()" style="background:none;border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:11px;padding:4px 8px;cursor:pointer;font-family:Vazirmatn,sans-serif">🗑️ پاک</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- Quick access -->
+  <div class="quick-grid">
+    <div class="quick-card" onclick="setGroup('تجربی')">
+      <div class="emoji">🧬</div>
+      <div class="label">تجربی</div>
+      <div class="sublabel">زیست · شیمی · فیزیک</div>
+    </div>
+    <div class="quick-card" onclick="setGroup('ریاضی')">
+      <div class="emoji">📐</div>
+      <div class="label">ریاضی</div>
+      <div class="sublabel">ریاضی · فیزیک · شیمی</div>
+    </div>
+    <div class="quick-card" onclick="setGroup('هنر')">
+      <div class="emoji">🎨</div>
+      <div class="label">هنر</div>
+      <div class="sublabel">درک عمومی · خلاقیت</div>
+    </div>
+    <div class="quick-card" onclick="setGroup('زبان')">
+      <div class="emoji">🌍</div>
+      <div class="label">زبان</div>
+      <div class="sublabel">زبان تخصصی</div>
+    </div>
+  </div>
+
+  <!-- Suggestions -->
+  <div class="suggestions" id="chips">
+    <span class="chip" onclick="ask('ضرایب دروس اختصاصی تجربی چیست؟')">ضرایب تجربی</span>
+    <span class="chip" onclick="ask('سهم سوابق تحصیلی در کنکور ۱۴۰۵ چقدر است؟')">سهم سوابق</span>
+    <span class="chip" onclick="ask('ضرایب دروس ریاضی کنکور ۱۴۰۵')">ضرایب ریاضی</span>
+    <span class="chip" onclick="ask('ضرایب و اطلاعات گروه انسانی کنکور ۱۴۰۴')">گروه انسانی</span>
+    <span class="chip" onclick="ask('ارزش هر سوال در آزمون سراسری چقدر است؟')">ارزش هر سوال</span>
+    <span class="chip" onclick="ask('تعداد سوالات و زمان آزمون تجربی چقدر است؟')">تعداد سوالات</span>
+    <span class="chip" onclick="ask('بهترین روش مطالعه برای کنکور')">روش مطالعه</span>
+    <span class="chip" onclick="ask('فرهنگیان گروه انسانی چند درصد؟')">فرهنگیان انسانی</span>
+  </div>
+
+  <!-- Chat -->
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="dot"></div>
+      دستیار هوشمند کنکور آماده پاسخ‌گویی است
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="msg bot">
+        <div class="msg-avatar">🎯</div>
+        <div class="msg-bubble">
+          سلام! من <strong>اوجینه</strong> هستم 👋<br><br>
+          اطلاعات کامل کنکور ۱۴۰۵ از <strong>۸ فایل</strong> در من ذخیره شده:
+          <br><br>
+          📊 ضرایب گروه‌های تجربی، ریاضی، هنر و زبان<br>
+          📚 سوابق تحصیلی یازدهم و دوازدهم<br>
+          🏫 فرهنگیان برای تمام گروه‌ها<br>
+          📝 راهنمای ارزشیابی پایه‌های دهم، یازدهم، دوازدهم<br>
+          🧠 روش‌های مطالعه و یادگیری<br><br>
+          هر سوالی داری بپرس! 🌟
+        </div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="input-wrap">
+        <textarea
+          id="userInput"
+          placeholder="سوالت رو اینجا بنویس..."
+          rows="1"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+      </div>
+      <button class="send-btn" id="sendBtn" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+
+  <!-- Quick stats -->
+  <div class="info-section">
+    <div class="info-card">
+      <h4>🧬 گروه تجربی ۱۴۰۵</h4>
+      <div class="stat"><span class="stat-label">سوابق یازدهم</span><span class="stat-val green">۱۷٪</span></div>
+      <div class="stat"><span class="stat-label">سوابق دوازدهم</span><span class="stat-val green">۴۳٪</span></div>
+      <div class="stat"><span class="stat-label">آزمون اختصاصی</span><span class="stat-val gold">۴۰٪</span></div>
+    </div>
+    <div class="info-card">
+      <h4>📐 گروه ریاضی ۱۴۰۵</h4>
+      <div class="stat"><span class="stat-label">سوابق یازدهم</span><span class="stat-val blue">۱۷٪</span></div>
+      <div class="stat"><span class="stat-label">سوابق دوازدهم</span><span class="stat-val blue">۴۳٪</span></div>
+      <div class="stat"><span class="stat-label">آزمون اختصاصی</span><span class="stat-val gold">۴۰٪</span></div>
+    </div>
+    <div class="info-card">
+      <h4>🎨 گروه هنر و 🌍 زبان</h4>
+      <div class="stat"><span class="stat-label">سوابق یازدهم</span><span class="stat-val purple">۱۰٪</span></div>
+      <div class="stat"><span class="stat-label">سوابق دوازدهم</span><span class="stat-val purple">۲۰٪</span></div>
+      <div class="stat"><span class="stat-label">آزمون اختصاصی</span><span class="stat-val gold">۷۰٪</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const DEFAULT_KNOWLEDGE_BASE = `
+# پایگاه دانش کنکور ۱۴۰۵ - اوجینه
+
+## گروه تجربی
+- سهم سوابق: ۶۰٪ (یازدهم ۱۷٪ + دوازدهم ۴۳٪)، آزمون اختصاصی: ۴۰٪
+- دروس اختصاصی کنکور: زیست (ضریب ۱۲)، شیمی (۹)، ریاضی (۷)، فیزیک (۷)، زمین (۱)
+- سوابق دوازدهم تجربی: فارسی۳ (11.09)، زیست۳ (10.66)، ریاضی۳ (10.04)، شیمی۳ (9.19)، دینی۳ (8.47)، فیزیک۳ (8.45)، انگلیسی۳ (6.05)، عربی۳ (4.64)، سلامت (1.76)، اجتماعی (1.31)
+- سوابق یازدهم تجربی: زیست۲ (6.39)، فارسی۲ (5.95)، شیمی۲ (5.27)، دینی۲ (4.78)، انگلیسی۲ (3.32)، عربی۲ (2.62)
+- فرهنگیان تجربی: سوابق (عمومی و اختصاصی) ۵۰٪، ارزیابی شایستگی معلمی ۲۵٪، آزمون اختصاصی ۱۵٪، آزمون دانشجو-معلم ۱۰٪
+
+## گروه ریاضی
+- سهم سوابق: ۶۰٪ (یازدهم ۱۷٪ + دوازدهم ۴۳٪)، آزمون اختصاصی: ۴۰٪
+- دروس اختصاصی کنکور: ریاضی (ضریب ۱۲)، فیزیک (۹)، شیمی (۷)
+- سوابق دوازدهم ریاضی: فارسی۳ (11.09)، شیمی۳ (10.7)، فیزیک۳ (9.26)، دینی۳ (8.47)، حسابان۲ (8.17)، انگلیسی۳ (6.05)، هندسه۳ (5.49)، گسسته (4.71)، عربی۳ (4.64)، سلامت (1.76)، اجتماعی (1.31)
+- سوابق یازدهم ریاضی: فیزیک۲ (6.57)، فارسی۲ (5.95)، هندسه۲ (5.1)، دینی۲ (4.78)، انگلیسی۲ (3.32)، عربی۲ (2.62)
+- فرهنگیان ریاضی: سوابق ۵۰٪، ارزیابی شایستگی معلمی ۲۵٪، آزمون اختصاصی ۱۵٪، آزمون دانشجو-معلم ۱۰٪
+
+## گروه هنر
+- سهم سوابق: ۳۰٪ فقط عمومی (یازدهم ۱۰٪ + دوازدهم ۲۰٪)، آزمون اختصاصی + عملی: ۷۰٪
+- دروس اختصاصی: درک عمومی هنر (ضریب ۱۲)، آزمون عملی (۱۲ - فقط رشته‌های دارای آزمون عملی)، درک عمومی ریاضی و فیزیک (۵)، خلاقیت تصویری و تجسمی (۳)
+- سوابق دوازدهم هنر (عمومی): فارسی۳ (11.55)، دینی۳ (8.82)، انگلیسی۳ (6.3)، عربی۳ (4.83)، سلامت (1.83)
+- سوابق یازدهم هنر (عمومی): فارسی۲ (5.61)، دینی۲ (4.29)، انگلیسی۲ (3.83)، عربی۲ (2.94)
+- فرهنگیان هنر: سوابق عمومی ۳۰٪، ارزیابی شایستگی معلمی ۲۵٪، آزمون اختصاصی ۲۵٪، آزمون دانشجو-معلم ۲۰٪
+
+## گروه زبان
+- سهم سوابق: ۳۰٪ فقط عمومی (یازدهم ۱۰٪ + دوازدهم ۲۰٪)، آزمون اختصاصی: ۷۰٪
+- دروس اختصاصی: فقط زبان تخصصی (انگلیسی، آلمانی، فرانسه، روسی، ایتالیایی) - ضریب ۱
+- سوابق دوازدهم زبان (عمومی): فارسی۳ (11.55)، دینی۳ (8.82)، انگلیسی۳ (6.3)، عربی۳ (4.83)، سلامت (1.83)
+- سوابق یازدهم زبان (عمومی): فارسی۲ (5.61)، دینی۲ (4.29)، انگلیسی۲ (3.83)، عربی۲ (2.94)
+- فرهنگیان زبان: سوابق عمومی ۳۰٪، ارزیابی شایستگی معلمی ۲۵٪، آزمون اختصاصی ۲۵٪، آزمون دانشجو-معلم ۲۰٪
+
+## روش‌های مطالعه (دکتر وجدانی همت)
+- خودآزمایی: کتاب را ببند و از خودت بپرس - قوی‌ترین روش تثبیت حافظه
+- تکرار با فاصله: مطالب را در روزهای مختلف مرور کن، نه یک شبه
+- مطالعه درهم‌تنیده: موضوعات مختلف را با هم مطالعه کن
+- پومودورو: ۲۵ دقیقه مطالعه + ۵ دقیقه استراحت
+- فراشناخت: بدون که چه چیزی نمی‌دانی
+- یادگیری فعال: قلم به دست بگیر، خلاصه بنویس، سوال طراحی کن
+- اضطراب امتحان = تمرین ناکافی: خودآزمایی منظم آن را حل می‌کند
+- هدف فهمیدن عمیق باشد نه حفظ سطحی
+
+## راهنمای ارزشیابی پایه‌ها
+- این فایل‌ها راهنمای عملی ارزشیابی دروس برای پایه‌های دهم، یازدهم، دوازدهم نظری هستند
+- تهیه‌شده توسط سازمان پژوهش و برنامه‌ریزی آموزشی برای سال تحصیلی ۱۴۰۴-۵
+- شامل ارزشیابی علوم و ادبیات، علوم انسانی، علوم دینی، ریاضی فیزیک، علوم تجربی
+
+## نکات کلیدی
+- کنکور ۱۴۰۶: سوابق تحصیلی ۶۰٪ تاثیر قطعی خواهد داشت (برای تمام گروه‌ها)
+- آزمون عملی هنر: فقط یک بار در سال، هر متقاضی حداکثر در ۲ مجموعه می‌تواند شرکت کند
+- نمره آزمون عملی با ضریب ۱۲ محاسبه می‌شود
+- سوابق پایه دهم از کنکور ۱۴۰۴ به بعد حذف شده است
+- کنکور ۱۴۰۴: یازدهم ۱۷٪ تاثیر مثبت، ۱۴۰۵: یازدهم ۱۷٪ تاثیر قطعی
+
+## گروه انسانی (کنکور ۱۴۰۴ و ۱۴۰۵)
+- سهم سوابق: ۶۰٪ (یازدهم ۱۷٪ + دوازدهم ۴۳٪)، آزمون اختصاصی: ۴۰٪
+- دروس اختصاصی کنکور: ادبیات اختصاصی (ضریب ۸)، ریاضی (۶)، تاریخ و جغرافی (۵)، عربی تخصصی (۵)، علوم اجتماعی (۵)، فلسفه و منطق (۵)، اقتصاد (۲)، روانشناسی (۲)
+- سوابق دوازدهم انسانی: فارسی۳ (11.09)، فنون۳ (8.68)، دینی۳ (8.47)، جغرافی (7.71)، ریاضی۳ (7.71)، انگلیسی۳ (6.05)، فلسفه (5.55)، تاریخ۳ (5.38)، جامعه۳ (4.96)، عربی۳ (4.3)، سلامت (1.76)
+- سوابق یازدهم انسانی: فارسی۲ (5.95)، تاریخ۲ (5.24)، جامعه۲ (4.82)، دینی۲ (4.78)، عربی۲ (4.23)، انگلیسی۲ (3.32)
+- فرهنگیان انسانی: سوابق ۵۰٪، ارزیابی شایستگی معلمی ۲۵٪، آزمون اختصاصی ۱۵٪، آزمون دانشجو-معلم ۱۰٪
+- دروس نهایی یازدهم انسانی: دینی۲، زبان خارجی۲، فارسی۲، عربی۲ (تخصصی رشته)، تاریخ۲، جامعه‌شناسی۲
+
+## ارزش یک سوال در آزمون سراسری ۱۴۰۴
+- ۱۵ سوالی: صحیح ۶.۶۷٪، غلط ۲.۲۲-٪
+- ۲۰ سوالی: صحیح ۵٪، غلط ۱.۶۷-٪
+- ۳۰ سوالی: صحیح ۳.۳۳٪، غلط ۱.۱۱-٪
+- ۴۰ سوالی: صحیح ۲.۵٪، غلط ۰.۸۳-٪
+- ۴۵ سوالی: صحیح ۲.۲۲٪، غلط ۰.۷۴-٪
+
+## تعداد سوالات و زمان آزمون ۱۴۰۴
+- تجربی: زیست ۴۵ سوال (ضریب ۱۲، ۴۵ دقیقه)، فیزیک ۳۰ (ضریب ۷، ۴۰ دقیقه)، شیمی ۳۵ (ضریب ۹، ۳۵ دقیقه)، ریاضی ۳۰ (ضریب ۷، ۶۰ دقیقه)، زمین ۱۵ (ضریب ۱، ۴۰ دقیقه) - جمع ۱۵۵ سوال ۱۸۰ دقیقه
+- ریاضی: ریاضیات ۴۰ سوال (ضریب ۱۲، ۷۰ دقیقه)، فیزیک ۳۵ (ضریب ۹، ۴۵ دقیقه)، شیمی ۳۰ (ضریب ۷، ۳۰ دقیقه) - جمع ۱۰۵ سوال ۱۴۵ دقیقه
+- انسانی: ریاضی ۲۰ (ضریب ۶)، ادبیات ۳۰ (ضریب ۸)، علوم اجتماعی ۱۵ (ضریب ۵)، روانشناسی ۱۵ (ضریب ۲)، عربی ۲۰ (ضریب ۵)، تاریخ ۱۳ و جغرافیا ۱۲ (ضریب ۵)، فلسفه ۲۰ (ضریب ۵)، اقتصاد ۱۵ (ضریب ۲) - جمع ۱۶۰ سوال ۱۶۰ دقیقه
+- زبان: ۷۰ سوال (ضریب ۱، ۱۰۵ دقیقه)
+- هنر: درک عمومی هنر ۵۰ (ضریب ۱۲)، درک عمومی ریاضی‌فیزیک ۳۰ (ضریب ۵)، خلاقیت تصویری ۲۰ (ضریب ۳) - جمع ۱۰۰ سوال ۱۱۵ دقیقه + آزمون عملی (ضریب ۱۲)
+`;
+
+let KNOWLEDGE_BASE = DEFAULT_KNOWLEDGE_BASE;
+let currentGroup = '';
+let isLoading = false;
+let chatHistory = [];
+
+// ── Storage helpers ──────────────────────────────────────
+async function saveKnowledge(text) {
+  try {
+    await window.storage.set('ojine-knowledge', text);
+  } catch(e) { console.warn('storage save failed', e); }
+}
+
+async function loadKnowledge() {
+  try {
+    const r = await window.storage.get('ojine-knowledge');
+    if (r && r.value) return r.value;
+  } catch(e) {}
+  return DEFAULT_KNOWLEDGE_BASE;
+}
+
+async function saveHistory(history) {
+  try {
+    await window.storage.set('ojine-history', JSON.stringify(history.slice(-20)));
+  } catch(e) {}
+}
+
+async function loadHistory() {
+  try {
+    const r = await window.storage.get('ojine-history');
+    if (r && r.value) return JSON.parse(r.value);
+  } catch(e) {}
+  return [];
+}
+
+// ── Init ─────────────────────────────────────────────────
+async function init() {
+  KNOWLEDGE_BASE = await loadKnowledge();
+  chatHistory = await loadHistory();
+
+  // نمایش تاریخچه
+  if (chatHistory.length > 0) {
+    chatHistory.forEach(m => {
+      renderMsg(m.role === 'user' ? 'user' : 'bot', m.content);
+    });
+    document.getElementById('messages').scrollTop = 9999;
+  }
+
+  updateStorageStatus();
+}
+
+async function updateStorageStatus() {
+  try {
+    const r = await window.storage.get('ojine-knowledge');
+    const el = document.getElementById('storageStatus');
+    if (el) {
+      if (r && r.value) {
+        el.textContent = '💾 ذخیره شده';
+        el.style.color = 'var(--green)';
+      } else {
+        el.textContent = '⚠️ ذخیره نشده';
+        el.style.color = 'var(--gold)';
+      }
+    }
+  } catch(e) {}
+}
+
+// ── UI ───────────────────────────────────────────────────
+function setGroup(group) {
+  currentGroup = group;
+  document.querySelectorAll('.quick-card').forEach(c => c.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  ask(`اطلاعات کامل گروه ${group} در کنکور ۱۴۰۵ را بده`);
+}
+
+function ask(text) {
+  document.getElementById('userInput').value = text;
+  sendMsg();
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMsg();
+  }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function renderMsg(role, content) {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  div.innerHTML = `
+    <div class="msg-avatar">${role === 'bot' ? '🎯' : 'شما'}</div>
+    <div class="msg-bubble">${content.replace(/\n/g,'<br>')}</div>
+  `;
+  msgs.appendChild(div);
+  return div;
+}
+
+function addMsg(role, content) {
+  renderMsg(role, content);
+  document.getElementById('messages').scrollTop = 9999;
+}
+
+function addTyping() {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+  div.id = 'typing';
+  div.innerHTML = `
+    <div class="msg-avatar">🎯</div>
+    <div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>
+  `;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing');
+  if (t) t.remove();
+}
+
+async function sendMsg() {
+  if (isLoading) return;
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  input.value = '';
+  input.style.height = 'auto';
+  addMsg('user', text);
+  chatHistory.push({ role: 'user', content: text });
+  isLoading = true;
+  document.getElementById('sendBtn').disabled = true;
+  addTyping();
+
+  try {
+    const systemPrompt = `تو "اوجینه" هستی - دستیار هوشمند کنکور ۱۴۰۵ به فارسی.
+پایگاه دانشت:
+${KNOWLEDGE_BASE}
+
+قوانین پاسخ:
+- همیشه به فارسی پاسخ بده
+- برای ضرایب از جدول HTML استفاده کن
+- اگر سوال مربوط به داده‌هایت نیست بگو "این اطلاعات در پایگاه دانشم نیست"
+- از emoji مناسب استفاده کن
+- پاسخ‌ها رو مستقیم و کاربردی بده`;
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: chatHistory.map(m => ({ role: m.role, content: m.content }))
+      })
+    });
+
+    const data = await res.json();
+    removeTyping();
+
+    const reply = data.content?.map(b => b.text || '').join('') || 'خطا در دریافت پاسخ';
+    addMsg('bot', reply);
+    chatHistory.push({ role: 'assistant', content: reply });
+
+    // ذخیره تاریخچه
+    await saveHistory(chatHistory);
+
+  } catch(e) {
+    removeTyping();
+    addMsg('bot', '⚠️ خطا در اتصال. دوباره تلاش کن.');
+  }
+
+  isLoading = false;
+  document.getElementById('sendBtn').disabled = false;
+}
+
+async function clearHistory() {
+  chatHistory = [];
+  try { await window.storage.delete('ojine-history'); } catch(e) {}
+  document.getElementById('messages').innerHTML = '';
+  addMsg('bot', '🗑️ تاریخچه پاک شد. چه سوالی داری؟');
+}
+
+// اجرا
+init();
+</script>
+</body>
+</html>
